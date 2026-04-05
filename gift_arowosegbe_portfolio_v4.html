@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0e1117;color:#f0ece3;min-height:100vh}
+.hero{background:linear-gradient(135deg,#0e1117 0%,#1a1f2e 60%,#0f2027 100%);padding:64px 40px 52px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.07)}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(80,160,140,0.18) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(100,80,180,0.12) 0%,transparent 70%);pointer-events:none}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#50a08c,#7b6fcf);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#fff;margin-bottom:20px;border:2px solid rgba(255,255,255,0.15)}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,46px);font-weight:700;line-height:1.1;letter-spacing:-0.5px;color:#fff;margin-bottom:6px}
+.hero-title{font-size:13px;font-weight:400;color:#50a08c;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;line-height:1.9}
+.hero-bio{font-size:15px;line-height:1.75;color:#b8b4aa;max-width:620px;font-weight:300}
+.contact-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.contact-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:100px;padding:6px 14px;font-size:12.5px;color:#c8c4bc;text-decoration:none;transition:background 0.2s}
+.contact-pill:hover{background:rgba(255,255,255,0.1)}
+.contact-dot{width:6px;height:6px;border-radius:50%;background:#50a08c;flex-shrink:0}
+.body{padding:40px;max-width:860px}
+.section{margin-bottom:52px}
+.section-label{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#50a08c;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(80,160,140,0.25)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:10px}
+.skill-tag{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:7px 14px;font-size:13px;color:#d4d0c8;transition:border-color 0.2s,background 0.2s}
+.skill-tag:hover{border-color:rgba(80,160,140,0.5);background:rgba(80,160,140,0.08)}
+.exp-item{padding:20px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;margin-bottom:14px;position:relative;transition:border-color 0.2s}
+.exp-item:hover{border-color:rgba(80,160,140,0.3)}
+.exp-item::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,#50a08c,#7b6fcf)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px}
+.exp-role{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:#f0ece3;line-height:1.2}
+.exp-org{font-size:13px;color:#50a08c;margin-top:2px}
+.exp-date{font-size:12px;color:#787470;white-space:nowrap;margin-top:4px}
+.exp-badge{font-size:10px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;background:rgba(80,160,140,0.15);color:#50a08c;border:1px solid rgba(80,160,140,0.3);border-radius:100px;padding:3px 10px;white-space:nowrap;align-self:flex-start}
+.exp-badge.vol{background:rgba(123,111,207,0.15);color:#a09cd0;border-color:rgba(123,111,207,0.3)}
+.exp-desc{font-size:13.5px;line-height:1.7;color:#9a968e;margin-top:6px}
+.roles-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.role-chip{font-size:11.5px;font-weight:500;letter-spacing:0.5px;background:rgba(80,160,140,0.12);color:#6dbfaa;border:1px solid rgba(80,160,140,0.25);border-radius:6px;padding:4px 10px}
+.samples-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sample-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;transition:border-color 0.2s,background 0.2s}
+.sample-card:hover{border-color:rgba(80,160,140,0.35);background:rgba(80,160,140,0.05)}
+.sample-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:16px}
+.sample-icon.doc{background:rgba(80,160,140,0.15);color:#50a08c}
+.sample-icon.data{background:rgba(123,111,207,0.15);color:#a09cd0}
+.sample-icon.spss{background:rgba(210,120,60,0.15);color:#d2783c}
+.sample-title{font-size:13.5px;font-weight:500;color:#e0dcd4;line-height:1.4;margin-bottom:6px}
+.sample-meta{font-size:12px;color:#6a6660;line-height:1.5}
+.sample-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-top:10px}
+.sample-tag.research{background:rgba(80,160,140,0.12);color:#6dbfaa;border:1px solid rgba(80,160,140,0.2)}
+.sample-tag.analysis{background:rgba(123,111,207,0.12);color:#a09cd0;border:1px solid rgba(123,111,207,0.2)}
+.sample-tag.own{background:rgba(210,180,60,0.12);color:#c9a83c;border:1px solid rgba(210,180,60,0.2)}
+.footer{padding:24px 40px;border-top:1px solid rgba(255,255,255,0.07);font-size:12px;color:#5a5650;text-align:center}
+@media(max-width:520px){.hero,.body{padding:32px 20px}.footer{padding:20px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="avatar">AG</div>
+  <div class="hero-name">Arowosegbe Oluwadamilola Gift</div>
+  <div class="hero-title">
+    Psychologist &nbsp;·&nbsp; Mental Health Advocate<br>
+    Research Assistant &nbsp;·&nbsp; Research Data Analyst &nbsp;·&nbsp; Psychology Tutor
+  </div>
+  <p class="hero-bio">
+    A multidisciplinary psychology professional with a proven track record in mental health advocacy, academic tutoring, and research data analysis. Passionate about bridging the gap between complex psychological science and everyday human experience, Gift translates data-driven insights into practical tools that empower individuals, communities, and organisations. With active roles spanning research, education, and community outreach, she brings both rigour and compassion to every project she touches.
+  </p>
+  <div class="contact-row">
+    <a href="mailto:gifdam2@gmail.com" class="contact-pill"><span class="contact-dot"></span>gifdam2@gmail.com</a>
+    <span class="contact-pill"><span class="contact-dot"></span>WhatsApp: +234 903 652 6126</span>
+  </div>
+</div>
+
+<div class="body">
+
+  <div class="section">
+    <div class="section-label">Core Skills</div>
+    <div class="skills-grid">
+      <span class="skill-tag">Psychological Concept Simplification</span>
+      <span class="skill-tag">Qualitative Research</span>
+      <span class="skill-tag">Quantitative Research</span>
+      <span class="skill-tag">Data Analysis (SPSS)</span>
+      <span class="skill-tag">Microsoft Excel</span>
+      <span class="skill-tag">Microsoft Word</span>
+      <span class="skill-tag">Mental Health Advocacy</span>
+      <span class="skill-tag">Research Impact Evaluation</span>
+      <span class="skill-tag">Psychology Tutoring</span>
+      <span class="skill-tag">Curriculum Development</span>
+      <span class="skill-tag">Training & Facilitation</span>
+      <span class="skill-tag">Community Outreach</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Experience</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Curriculum & Training Lead</div>
+          <div class="exp-org">Cogito Mind Foundation</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="exp-badge">Full-time</span>
+          <span class="exp-date">March 2026 – Present</span>
+        </div>
+      </div>
+      <p class="exp-desc">Leading the design and delivery of psychology-informed curricula and training programmes at Cogito Mind Foundation. Develops structured learning content that makes mental health knowledge accessible and actionable, equipping teams and communities with evidence-based tools for psychological wellbeing.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">JJpegs Limited</div>
+          <div class="exp-org">Multiple Roles</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="exp-badge">Full-time</span>
+          <span class="exp-date">2023 – Present</span>
+        </div>
+      </div>
+      <div class="roles-list">
+        <span class="role-chip">Psychology Tutor</span>
+        <span class="role-chip">Research Assistant</span>
+        <span class="role-chip">Research Data Analyst</span>
+      </div>
+      <p class="exp-desc">Delivered psychology tutoring, supported research projects from design through to analysis, and produced data-driven insights using SPSS and Excel. As a Research Assistant, contributed to study design, data collection, and literature reviews. As a Data Analyst, handled data cleaning, statistical analysis, and the presentation of findings in clear, actionable reports.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Assistant Virtual Support Manager</div>
+          <div class="exp-org">Daniel and Hannah Care and Empowerment &nbsp;·&nbsp; Outreach & Media</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="exp-badge vol">Volunteer</span>
+        </div>
+      </div>
+      <p class="exp-desc">Led outreach and media communications to extend the organisation's mental health support reach. Managed virtual support channels and helped shape content strategies that raised awareness of psychological health resources.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Research & Impact Evaluation Volunteer</div>
+          <div class="exp-org">Karis Kris House – Supporting the African Child/Youth Initiative</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <span class="exp-badge vol">Volunteer</span>
+        </div>
+      </div>
+      <p class="exp-desc">Conducted research and evaluated the social impact of programmes supporting African children and youth. Applied qualitative and quantitative methods to document outcomes and contribute to evidence-based recommendations for youth welfare.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Work Samples</div>
+    <div class="samples-grid">
+
+      <div class="sample-card">
+        <div class="sample-icon own">✦</div>
+        <div class="sample-title">Imposter Syndrome & Risk-Taking in Sustainable Fashion Consumption</div>
+        <div class="sample-meta">BSc Psychology Research Project · University of Ibadan · 2025</div>
+        <span class="sample-tag own">Own Research</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon doc">✦</div>
+        <div class="sample-title">Psychological Trauma & Emotion Regulation as Predictors of Criminal Thinking in Children & Adolescents</div>
+        <div class="sample-meta">Research Assistance · University of Ibadan · Dec 2025</div>
+        <span class="sample-tag research">Research Assistance</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon doc">✦</div>
+        <div class="sample-title">Role of Self-Esteem & Social Adjustment in Parental Divorce Among Adolescent Girls</div>
+        <div class="sample-meta">Research Assistance · University of Ibadan · Jan 2025</div>
+        <span class="sample-tag research">Research Assistance</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon data">✦</div>
+        <div class="sample-title">Social Media Addiction & Body Image as Predictors of Social Validation — Chapter 4 Analysis</div>
+        <div class="sample-meta">Statistical Analysis · Pearson Correlation & Regression · N=120</div>
+        <span class="sample-tag analysis">Data Analysis</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon data">✦</div>
+        <div class="sample-title">Self-Esteem & Social Adjustment in Parental Divorce — Correlation & Multiple Regression</div>
+        <div class="sample-meta">Statistical Analysis · SPSS · N=150 Respondents</div>
+        <span class="sample-tag analysis">Data Analysis</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon spss">✦</div>
+        <div class="sample-title">Survey Data Clean & Coded Datasets</div>
+        <div class="sample-meta">Excel & SPSS · Cleaned response data, coded variables, SPSS output files for multiple studies</div>
+        <span class="sample-tag analysis">Data Cleaning</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Arowosegbe Oluwadamilola Gift &nbsp;·&nbsp; Psychologist & Research Data Analyst &nbsp;·&nbsp; gifdam2@gmail.com
+</div>
+
+</body>
+</html>
